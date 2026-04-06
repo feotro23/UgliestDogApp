@@ -1,0 +1,34 @@
+﻿@page
+<!-- Binds this page to the UgliestDogsModel page model class for data and handler logic -->
+@model UgliestDogsModel
+@{
+    /* Sets the page title displayed in the browser tab via the shared layout */
+    ViewData["Title"] = "Ugliest Dogs";
+}
+
+<!-- Page heading introducing the contest theme -->
+<h1>World's Ugliest Dog Contest Winners</h1>
+
+<!-- Form that posts back to the server when a dog is selected -->
+<form method="post">
+    <!-- Dropdown list populated from the DogList property in the page model;
+         asp-items binds the SelectList to generate <option> elements dynamically.
+         The onchange handler auto-submits the form when the user picks a dog -->
+    <select name="selectedDog" asp-items="Model.DogList" onchange="this.form.submit()">
+        <!-- Default placeholder option prompting the user to make a selection -->
+        <option value="">-- Select a Dog --</option>
+    </select>
+</form>
+
+<!-- Only renders the dog details section when a valid dog has been selected -->
+@if (Model.SelectedDog != null)
+{
+    <!-- Displays the selected dog's name as a subheading -->
+    <h2>@Model.SelectedDog.Name</h2>
+    <!-- Shows the dog's breed -->
+    <p>Breed: @Model.SelectedDog.Breed</p>
+    <!-- Shows the year the dog won the contest -->
+    <p>Year: @Model.SelectedDog.Year</p>
+    <!-- Renders the dog's photo from the images folder, capped at 300px wide for consistent sizing -->
+    <img src="/images/@Model.SelectedDog.ImageFileName" alt="@Model.SelectedDog.Name" style="max-width: 300px;" />
+}
